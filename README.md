@@ -19,11 +19,11 @@ The system also includes an offline buffering mechanism to temporarily store sen
 
 ## Pin Connections
 
-## LDR Module  -   ESP32 
- VCC         -    3V3 
- GND         -    GND 
- A0          -  GPIO 34 
- D0          -Not connected 
+## LDR Module  -   ESP32  
+- VCC            -    3V3 
+- GND            -    GND  
+- A0             -  GPIO 34 
+- D0             -Not connected 
 
 ## MQTT Configuration
 - Broker: broker.hivemq.com
