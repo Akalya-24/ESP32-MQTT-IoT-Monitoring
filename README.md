@@ -16,6 +16,18 @@ The system also includes an offline buffering mechanism to temporarily store sen
 - Wi-Fi
 - MQTT Protocol
 - PubSubClient Library
+  
+## Web Dashboard
+
+A web-based dashboard displays real-time LDR sensor readings received through MQTT over WebSocket.
+
+- Displays live light intensity values.
+- Shows MQTT connection status.
+- Displays the last updated time.
+- Hosted using GitHub Pages.
+
+## Dashboard URL:
+https://akalya-24.github.io/ESP32-MQTT-IoT-Monitoring/dashboard/
 
 ## Pin Connections
 
@@ -41,6 +53,12 @@ The system also includes an offline buffering mechanism to temporarily store sen
 ## Project Evidence
 Screenshots of the circuit, serial monitor output, and MQTT received messages are included in the repository.
 
+## Library Required
+PubSubClient
+
+## Simulation
+Developed and tested using Wokwi ESP32 Simulator.
+
 ## Power Considerations
 - The ESP32 is powered through USB in the Wokwi simulation.
 - In a physical setup, a regulated USB 5V supply can power the ESP32 development board.
@@ -62,10 +80,3 @@ Screenshots of the circuit, serial monitor output, and MQTT received messages ar
 ## Testing Evidence
 - Reliability test screenshot: `Reliability_Test.png`
 - MQTT messages were successfully received through the HiveMQ broker.
-
-
-## Library Required
-PubSubClient
-
-## Simulation
-Developed and tested using Wokwi ESP32 Simulator.
