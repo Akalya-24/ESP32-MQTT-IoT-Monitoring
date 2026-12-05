@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 IoT Dashboard</title>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+            text-align: center;
+            padding: 30px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 400px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ccc;
+        }
+        h1 { color: #243b53; }
+        .value {
+            font-size: 42px;
+            font-weight: bold;
+            color: #1677c8;
+        }
+        #status { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>ESP32 IoT Monitoring Dashboard</h1>
+
+    <div class="card">
+        <h2>Light Intensity</h2>
+        <div class="value" id="ldr">--</div>
+        <p>Sensor Value (0–4095)</p>
+        <p>MQTT Status: <span id="status">Connecting...</span></p>
+        <p id="updated">Waiting for sensor data...</p>
+    </div>
+
+    <script>
+        const topic = "akalya/level3/esp32/ldr";
+
+        const client = mqtt.connect(
+            "wss://broker.hivemq.com:8884/mqtt"
+        );
+
+        client.on("connect", function () {
+            document.getElementById("status").textContent = "Connected";
+
+            client.subscribe(topic);
+        });
+
+        client.on("message", function (receivedTopic, message) {
+            if (receivedTopic === topic) {
+                try {
+                    const data = JSON.parse(message.toString());
+
+                    document.getElementById("ldr").textContent = data.ldr;
+                    document.getElementById("updated").textContent =
+                        "Last updated: " + new Date().toLocaleTimeString();
+                } catch (error) {
+                    console.log("Invalid message received");
+                }
+            }
+        });
+
+        client.on("error", function () {
+            document.getElementById("status").textContent = "Connection Error";
+        });
+
+        client.on("close", function () {
+            document.getElementById("status").textContent = "Disconnected";
+        });
+    </script>
+
+</body>
+</html>
