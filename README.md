@@ -41,6 +41,29 @@ The system also includes an offline buffering mechanism to temporarily store sen
 ## Project Evidence
 Screenshots of the circuit, serial monitor output, and MQTT received messages are included in the repository.
 
+## Power Considerations
+- The ESP32 is powered through USB in the Wokwi simulation.
+- In a physical setup, a regulated USB 5V supply can power the ESP32 development board.
+- The LDR sensor circuit uses the ESP32's 3.3V supply.
+
+## Reliability
+- Wi-Fi reconnection is attempted when the connection is lost.
+- MQTT reconnection is handled automatically.
+- Sensor readings are temporarily stored in an offline buffer when MQTT is unavailable.
+- The buffer can store up to 20 readings. When full, the oldest reading is discarded.
+- Buffered readings are published after the connection is restored.
+
+## Security Considerations
+- Wokwi-GUEST is used for simulation.
+- No private Wi-Fi passwords or API keys are included in the public project.
+- The public HiveMQ broker is used without private authentication.
+- The ESP32 MQTT connection uses unencrypted MQTT, so this setup is intended for demonstration and learning.
+
+## Testing Evidence
+- Reliability test screenshot: `Reliability_Test.png`
+- MQTT messages were successfully received through the HiveMQ broker.
+
+
 ## Library Required
 PubSubClient
 
